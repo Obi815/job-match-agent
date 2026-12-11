@@ -1,65 +1,39 @@
-import { readFile } from "node:fs/promises";
 import Anthropic from "@anthropic-ai/sdk";
+import { readFile } from "node:fs/promises"
 import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
-import * as z from "zod/v4";
+import { z } from "zod/v4"
 
-// Change this one line to switch models (e.g. "claude-sonnet-5-5").
-const MODEL = "claude-haiku-5-5";
+const MODEL = "claude-haiku-5-5"
+const client = new Anthropic()
 
-const client = new Anthropic(); // reads ANTHROPIC_API_KEY from the environment
+const jobDescription = await readFile("job.txt", "utf8")
 
+// Checks if jobDescription is empty
+if (jobDescription.trim() === ""){
+    console.log("job.txt is empty. Paste a job description and try again.")
+    process.exit(1)
+}
+
+// Creating tools for claude to use
 const getMySkills = betaZodTool({
-  name: "get_my_skills",
-  description: "Returns the list of skills the candidate has.",
-  inputSchema: z.object({}),
-  run: async () => readFile(new URL("../skills.json", import.meta.url), "utf8"),
-});
+    name: "get_my_skills",
+    description: "Returns Obi's skills list. Call this before comparing Obi to a job.",
+    inputSchema: z.object({}),
+    run: async () => {
+        return await readFile("skills.json", "utf8")
+    }
+})
 
-const SYSTEM_PROMPT = `You are a career fit assistant. Compare the candidate's skills (call the get_my_skills tool to get them) against the job description the user sends.
+const finalMessage = await client.beta.messages.toolRunner({
+  model: MODEL,
+  max_tokens: 2000,
+  system: "You are a helpful agent that compares Obi's skills to job descriptions. Call get_my_skills first and score 0-100 + one-line reason, skill gaps, 3 talking points",
+  tools: [getMySkills],
+  messages: [{ role: "user", content: jobDescription }],
+})
 
-Reply in exactly this format:
-
-Fit score: <number from 0 to 100>
-Reason: <one line>
-
-Skill gaps:
-- <gap>
-
-Cover letter talking points:
-1. <point>
-2. <point>
-3. <point>`;
-
-async function readJobText(): Promise<string> {
-  try {
-    return (await readFile(new URL("../job.txt", import.meta.url), "utf8")).trim();
-  } catch {
-    throw new Error("Could not read job.txt. Create it and paste a job description into it.");
-  }
-}
-
-const jobText = await readJobText();
-if (!jobText) {
-  console.error("job.txt is empty. Paste a job description into it first.");
-  process.exit(1);
-}
-
-try {
-  const runner = client.beta.messages.toolRunner({
-    model: MODEL,
-    max_tokens: 1024,
-    system: SYSTEM_PROMPT,
-    tools: [getMySkills],
-    messages: [{ role: "user", content: `Job description:\n\n${jobText}` }],
-  });
-
-  const finalMessage = await runner.runUntilDone();
-  const text = finalMessage.content
-    .flatMap((block) => (block.type === "text" ? [block.text] : []))
-    .join("\n");
-
-  console.log(text);
-} catch (err) {
-  console.error(err instanceof Error ? err.message : err);
-  process.exit(1);
+for (const block of finalMessage.content){
+    if(block.type === 'text'){
+        console.log(block.text)
+    }
 }
