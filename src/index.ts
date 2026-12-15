@@ -14,12 +14,12 @@ const SYSTEM_PROMPT = `
     Write talking points in first person. 
 
     Scoring: Take the job's required skills and its bonus skills. Compare to Obi's skills and count how many Obi has. 
-    Claculate (required matched / required total * 80) + (bonus matched / bonus total * 20), rounded to a whole number
+    Calculate (required matched / required total * 80) + (bonus matched / bonus total * 20), rounded to a whole number
 
 
     Reply in exactly this format:
 
-    Fit score: <Scoring>
+    Fit score: <Number from the scoring formula>
     Reason: <X of Y required, A of B bonus> — <one line>
 
     Skill gaps:
@@ -54,7 +54,7 @@ const finalMessage = await client.beta.messages.toolRunner({
   max_tokens: 2000,
   system: SYSTEM_PROMPT,
   tools: [getMySkills],
-  messages: [{ role: "user", content: jobDescription }],
+  messages: [{ role: "user", content: `Job Description:\n\n${jobDescription}` }],
 })
 
 for (const block of finalMessage.content){
