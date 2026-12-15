@@ -8,13 +8,19 @@ const client = new Anthropic()
 
 const SYSTEM_PROMPT = `
     You are a helpful agent that compares Obi's skills to job descriptions. Your job is to analyze the description and Obi's skills
-    Call get_my_skills first and score 0-100 + one-line reason, skill gaps, 3 talking points.
-    Only list the skills gaps if the job requires it and it's missing. If the job accepts alternatives Obi has it is not a gap
+    Call get_my_skills first and score + one-line reason, skill gaps, 3 talking points.
+    Only list the skills gaps if the job requires it and it's missing. If the job accepts alternatives Obi has it is not a gap.
+    Talking points may only mention skills from get_my_skills, they also should not make false claims to projects, shipping, or work history that isn't in that data.
+    Write talking points in first person. 
+
+    Scoring: Take the job's required skills and its bonus skills. Compare to Obi's skills and count how many Obi has. 
+    Claculate (required matched / required total * 80) + (bonus matched / bonus total * 20), rounded to a whole number
+
 
     Reply in exactly this format:
 
-    Fit score: <number from 0 to 100>
-    Reason: <one line>
+    Fit score: <Scoring>
+    Reason: <X of Y required, A of B bonus> — <one line>
 
     Skill gaps:
     - <gap>
