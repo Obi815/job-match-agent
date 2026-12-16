@@ -1,0 +1,31 @@
+We are seeking a Senior iOS Engineer to join our Core Discovery client team. Core Discovery owns how members discover and connect with people and places, including our Maps, Location, and Directory experiences. The team builds some of the most interactive and visually rich surfaces in the app, helping members explore their communities and make meaningful connections.
+
+This is a product-focused, generalist iOS engineering role with opportunities to work across a broad range of features. The ideal candidate has experience building polished, high-quality consumer applications, strong technical judgment, and an eye for the details that make an experience feel intuitive and delightful. You’ll work closely with product, design, and server engineering to bring new experiences to life, solve complex technical challenges, and continuously improve the quality and performance of the app.
+
+Responsibilities
+Own the design, development, and delivery of iOS features across Core Discovery, from initial technical planning through implementation, testing, launch, and iteration.
+Build polished, performant, and intuitive user experiences, with particular attention to animations, transitions, responsiveness, and the small details that make a consumer app feel great.
+Develop and maintain complex, interactive interfaces, including map-based experiences, search and discovery flows, and location-aware features.
+Collaborate closely with product and design to translate product requirements and design concepts into scalable, maintainable technical solutions.
+Partner with server engineers on API design, data modeling, and client-server integration to ensure reliable and responsive experiences.
+Contribute to the architecture and ongoing modernization of a large, long-lived iOS codebase, balancing new feature development with performance improvements, testing, and technical debt.
+Take ownership of the quality and reliability of features in production, proactively identifying issues, monitoring performance, and driving improvements.
+Raise the engineering bar through design reviews, code review, mentorship, and clear written specs.
+Requirements
+5+ years of professional iOS development experience, with strong proficiency in Swift, UIKit, and MVVM.
+Strong experience with RxSwift or similar reactive programming frameworks.
+A track record of shipping consumer mobile apps to large audiences, with strong judgment on architecture, performance, and user experience.
+Experience building complex, interactive user interfaces with custom layouts, animations, and transitions.
+Strong understanding of iOS application architecture, asynchronous programming, networking, and data persistence.
+Proven ability to lead projects from concept through launch, balance speed and quality, and own what you ship after it ships.
+Strong product sense and attention to detail, with the ability to collaborate effectively with product managers and designers to deliver exceptional user experiences.
+Experience debugging and optimizing application performance, including memory usage, rendering performance, and responsiveness.
+An AI-forward mindset, using AI coding tools in your daily workflow and actively exploring ways to improve engineering productivity and quality.
+Nice to Have
+Experience with Mapbox, Core Location, or building location-aware applications.
+Experience implementing complex search, filtering, or discovery interfaces.
+Familiarity with SwiftUI alongside UIKit, and experience introducing modern Swift patterns into an established codebase.
+Experience with RxSwift, CoreData, and Swift concurrency.
+Experience building highly interactive interfaces with custom animations, gesture handling, and advanced collection view layouts.
+Experience with analytics, experimentation, and performance monitoring tools in a production consumer application.
+Experience with iOS release management, including App Store Connect, TestFlight, Apple’s app review and submission process, and coordinating production releases and hotfixes.

@@ -30,8 +30,8 @@ const SYSTEM_PROMPT = `
     2. <point>
     3. <point>
 `
-
-const jobDescription = await readFile("job.txt", "utf8")
+const jobFile = process.argv[2] ?? "job.txt"
+const jobDescription = await readFile(jobFile, "utf8")
 
 // Checks if jobDescription is empty
 if (jobDescription.trim() === ""){
