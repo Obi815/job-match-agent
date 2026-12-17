@@ -2,6 +2,15 @@ import Anthropic from "@anthropic-ai/sdk"
 import { readFile } from "node:fs/promises"
 import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod"
 import { z } from "zod/v4"
+import { get } from "node:http"
+
+const matchSchema = z.object({
+    required: z.array(z.object({ skill: z.string(), matched: z.boolean() })),
+    bonus: z.array(z.object({ skill: z.string(), matched: z.boolean() })),
+    reason: z.string(),
+    gaps: z.array(z.string()),
+    talkingPoints: z.array(z.string())
+})
 
 const MODEL = "claude-haiku-5-5"
 const client = new Anthropic()
