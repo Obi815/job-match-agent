@@ -2,7 +2,6 @@ import Anthropic from "@anthropic-ai/sdk"
 import { readFile } from "node:fs/promises"
 import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod"
 import { z } from "zod/v4"
-import { get } from "node:http"
 
 const matchSchema = z.object({
     required: z.array(z.object({ skill: z.string(), matched: z.boolean() })),
@@ -60,6 +59,7 @@ const getMySkills = betaZodTool({
     }
 })
 
+// Submit Match tool
 const submitMatch = betaZodTool({
     name: "submit_match", 
     description: "Hand in your final results here when you're done comparing Obi to the job.", 
@@ -69,6 +69,22 @@ const submitMatch = betaZodTool({
         return "Saved"
     },
 })
+
+// Calculating Match Score
+function countMatched(list: { skill: string; matched: boolean} []) {
+    return list.filter((item) => item.matched).length
+}
+
+function computeScore(m: z.infer<typeof matchSchema>) {
+    const requiredPart = countMatched(m.required) / m.required.length
+
+    if (m.bonus.length === 0) {
+        return Math.round(requiredPart * 100)
+    }
+
+    const bonusPart = countMatched(m.bonus) / m.bonus.length 
+    return Math.round(requiredPart * 80 + bonusPart * 20)
+}
 
 const finalMessage = await client.beta.messages.toolRunner({
   model: MODEL,
@@ -81,6 +97,12 @@ const finalMessage = await client.beta.messages.toolRunner({
 for (const block of finalMessage.content){
     if(block.type === 'text'){
         console.log(block.text)
-        console.log(match)
     }
+}
+
+if (match === undefined){
+    console.log("Claude didn't submit results. Try running it again.")
+    process.exit(1)
+}else { 
+    console.log(`Code Score: ${computeScore(match)}`) 
 }
