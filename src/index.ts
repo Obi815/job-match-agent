@@ -12,6 +12,8 @@ const matchSchema = z.object({
     talkingPoints: z.array(z.string())
 })
 
+let match: z.infer<typeof matchSchema> | undefined
+
 const MODEL = "claude-haiku-5-5"
 const client = new Anthropic()
 
@@ -20,7 +22,7 @@ const SYSTEM_PROMPT = `
     Call get_my_skills first and score + one-line reason, skill gaps, 3 talking points.
     Only list the skills gaps if the job requires it and it's missing. If the job accepts alternatives Obi has it is not a gap.
     Talking points may only mention skills from get_my_skills, they also should not make false claims to projects, shipping, or work history that isn't in that data.
-    Write talking points in first person. 
+    Write talking points in first person. When you are done comparing, call submit_match with your results.
 
     Scoring: Take the job's required skills and its bonus skills. Compare to Obi's skills and count how many Obi has. 
     Calculate (required matched / required total * 80) + (bonus matched / bonus total * 20), rounded to a whole number
@@ -58,16 +60,27 @@ const getMySkills = betaZodTool({
     }
 })
 
+const submitMatch = betaZodTool({
+    name: "submit_match", 
+    description: "Hand in your final results here when you're done comparing Obi to the job.", 
+    inputSchema: matchSchema, 
+    run: async (input) => {
+        match = input
+        return "Saved"
+    },
+})
+
 const finalMessage = await client.beta.messages.toolRunner({
   model: MODEL,
   max_tokens: 2000,
   system: SYSTEM_PROMPT,
-  tools: [getMySkills],
+  tools: [getMySkills, submitMatch], 
   messages: [{ role: "user", content: `Job Description:\n\n${jobDescription}` }],
 })
 
 for (const block of finalMessage.content){
     if(block.type === 'text'){
         console.log(block.text)
+        console.log(match)
     }
 }
