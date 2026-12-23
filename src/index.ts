@@ -17,28 +17,14 @@ const MODEL = "claude-haiku-5-5"
 const client = new Anthropic()
 
 const SYSTEM_PROMPT = `
-    You are a helpful agent that compares Obi's skills to job descriptions. Your job is to analyze the description and Obi's skills
-    Call get_my_skills first and score + one-line reason, skill gaps, 3 talking points.
-    Only list the skills gaps if the job requires it and it's missing. If the job accepts alternatives Obi has it is not a gap.
-    Talking points may only mention skills from get_my_skills, they also should not make false claims to projects, shipping, or work history that isn't in that data.
-    Write talking points in first person. When you are done comparing, call submit_match with your results.
-
-    Scoring: Take the job's required skills and its bonus skills. Compare to Obi's skills and count how many Obi has. 
-    Calculate (required matched / required total * 80) + (bonus matched / bonus total * 20), rounded to a whole number
-
-
-    Reply in exactly this format:
-
-    Fit score: <Number from the scoring formula>
-    Reason: <X of Y required, A of B bonus> — <one line>
-
-    Skill gaps:
-    - <gap>
-
-    Cover letter talking points:
-    1. <point>
-    2. <point>
-    3. <point>
+    You are a helpful agent that compares Obi's skills to job descriptions. Your job is to analyze the description and Obi's skills.
+    Call get_my_skills first.
+    Split the job into required skills and bonus skills, and mark each one matched or not matched.
+    Only list skill gaps if the job requires it and it's missing. If the job accepts alternatives Obi has, it is not a gap.
+    Talking points may only mention skills from get_my_skills. They must not make false claims about projects, shipping, or work history that isn't in that data.
+    Write talking points in first person.
+    When you are done, call submit_match with your results. Do not write a text report or calculate a score. 
+    Give exactly 3 talking points. Keep the reason to one sentence 
 `
 const jobFile = process.argv[2] ?? "job.txt"
 const jobDescription = await readFile(jobFile, "utf8")
@@ -88,21 +74,32 @@ function computeScore(m: z.infer<typeof matchSchema>) {
 
 const finalMessage = await client.beta.messages.toolRunner({
   model: MODEL,
-  max_tokens: 2000,
+  max_tokens: 4000,
   system: SYSTEM_PROMPT,
   tools: [getMySkills, submitMatch], 
   messages: [{ role: "user", content: `Job Description:\n\n${jobDescription}` }],
 })
 
-for (const block of finalMessage.content){
-    if(block.type === 'text'){
-        console.log(block.text)
-    }
-}
-
-if (match === undefined){
+if (match === undefined) {
+    console.log("Stop reason:", finalMessage.stop_reason)
     console.log("Claude didn't submit results. Try running it again.")
     process.exit(1)
-}else { 
-    console.log(`Code Score: ${computeScore(match)}`) 
+}
+
+const requiredHave = countMatched(match.required)
+const bonusHave = countMatched(match.bonus)
+
+console.log(`Fit score: ${computeScore(match)}`)
+console.log(`Reason: ${requiredHave} of ${match.required.length} required, ${bonusHave} of ${match.bonus.length} - ${match.reason}`)
+
+console.log("")
+console.log("Skill gaps:")
+for (const gap of match.gaps) {
+    console.log(`- ${gap}`)
+}
+
+console.log("")
+console.log("Talking Points")
+for (const point of match.talkingPoints){
+    console.log(`• ${point}`)
 }
