@@ -90,7 +90,7 @@ const requiredHave = countMatched(match.required)
 const bonusHave = countMatched(match.bonus)
 
 console.log(`Fit score: ${computeScore(match)}`)
-console.log(`Reason: ${requiredHave} of ${match.required.length} required, ${bonusHave} of ${match.bonus.length} - ${match.reason}`)
+console.log(`Reason: ${requiredHave} of ${match.required.length} required, ${bonusHave} of ${match.bonus.length} bonus - ${match.reason}`)
 
 console.log("")
 console.log("Skill gaps:")
@@ -99,7 +99,7 @@ for (const gap of match.gaps) {
 }
 
 console.log("")
-console.log("Talking Points")
+console.log("Talking points")
 for (const point of match.talkingPoints){
     console.log(`• ${point}`)
 }
