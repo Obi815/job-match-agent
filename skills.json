@@ -1,12 +1,60 @@
 {
   "skills": [
-    "TypeScript",
-    "JavaScript",
-    "Node.js",
-    "REST APIs",
-    "SQL",
-    "Git",
-    "Unit testing",
-    "Command-line tools"
+    {
+      "name": "TypeScript",
+      "evidence": "Wrote job-match-agent, a CLI AI agent, by hand in TypeScript"
+    },
+    {
+      "name": "JavaScript",
+      "evidence": "Built Song of the Day using JavaScript logic"
+    },
+    {
+      "name": "Node.js",
+      "evidence": "job-match-agent runs on Node 24: reads files with fs/promises, takes CLI arguments with process.argv"
+    },
+    {
+      "name": "Express",
+      "evidence": "Used Express for the server in Song of the Day and in an MVC todo app"
+    },
+    {
+      "name": "MongoDB",
+      "evidence": "Used MongoDB to store user inputs in Song of the Day"
+    },
+    {
+      "name": "REST APIs",
+      "evidence": "Called a movie database API in Movie Junkie to fetch movies and show them in the browser"
+    },
+    {
+      "name": "React",
+      "evidence": "Built the gamifyit project with React"
+    },
+    {
+      "name": "HTML",
+      "evidence": "Built the pages for the Fantasy Draft Lotto project with HTML"
+    },
+    {
+      "name": "CSS",
+      "evidence": "Styled a weather tracker app with CSS"
+    },
+    {
+      "name": "Command-line tools",
+      "evidence": "Built job-match-agent as a command-line tool that takes a job file as an argument"
+    },
+    {
+      "name": "Claude API / tool use",
+      "evidence": "Built a tool-calling agent with the Anthropic SDK tool runner and two custom tools"
+    },
+    {
+      "name": "Zod",
+      "evidence": "Validated LLM output with a Zod schema so code, not the model, computes the score"
+    },
+    {
+      "name": "Git and GitHub",
+      "evidence": "Use git and the gh CLI; repo Obi815/job-match-agent"
+    },
+    {
+      "name": "LLM testing and evaluation",
+      "evidence": "Ran a 3-job-post ranking test; a scoring rubric cut score variance from 16 points to 4"
+    }
   ]
 }
