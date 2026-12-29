@@ -1,0 +1,14 @@
+Junior Software Engineer (Sample job post — fictional company)
+
+Acme Widgets is hiring a junior engineer to help build web tools for our support team.
+
+Required:
+- JavaScript or TypeScript
+- Node.js and Express
+- REST APIs
+- Git and GitHub
+
+Nice to have:
+- React
+- MongoDB
+- Experience using AI or LLM APIs

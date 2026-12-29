@@ -28,7 +28,7 @@ const SYSTEM_PROMPT = `
     When you are done, call submit_match with your results. Do not write a text report or calculate a score. 
     Give exactly 3 talking points. Keep the reason to one sentence 
 `
-const jobFile = process.argv[2] ?? "job.txt"
+const jobFile = process.argv[2] ?? "examples/sample-job.txt"
 const jobDescription = await readFile(jobFile, "utf8")
 
 // Checks if jobDescription is empty
@@ -96,8 +96,12 @@ console.log(`Reason: ${requiredHave} of ${match.required.length} required, ${bon
 
 console.log("")
 console.log("Skill gaps:")
-for (const gap of match.gaps) {
-    console.log(`- ${gap}`)
+if (match.gaps.length === 0){
+    console.log("- None")
+} else {
+    for (const gap of match.gaps) {
+        console.log(`- ${gap}`)
+    }
 }
 
 console.log("")
